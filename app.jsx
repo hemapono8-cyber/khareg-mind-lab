@@ -152,6 +152,8 @@ function App() {
   const [pickedChoice, setPickedChoice] = useState(null);
   const [query, setQuery] = useState('');
   const [advice, setAdvice] = useState(null);
+  const [showSupport, setShowSupport] = useState(false);
+  const [copiedWallet, setCopiedWallet] = useState(false);
 
   const pickAnswer = (opt) => {
     const next = {
@@ -207,9 +209,18 @@ function App() {
               <div className="text-[11px] text-sky-300/80 mt-1">نعيد قراءة المشهد من زاوية أخرى</div>
             </div>
           </div>
-          <a href={CHANNEL_URL} target="_blank" rel="noreferrer" className="px-4 py-2 rounded-xl gold-grad text-black font-black text-xs shadow-lg">
-            ▶ قناة خارج النص
-          </a>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setShowSupport(true)}
+              className="px-3 py-2 rounded-xl bg-white/5 hover:bg-kh-gold/15 border border-kh-gold/30 text-kh-goldSoft text-xs font-bold transition flex items-center gap-1.5"
+            >
+              <span>☕</span>
+              <span className="hidden sm:inline">ادعم القناة</span>
+            </button>
+            <a href={CHANNEL_URL} target="_blank" rel="noreferrer" className="px-4 py-2 rounded-xl gold-grad text-black font-black text-xs shadow-lg">
+              ▶ قناة خارج النص
+            </a>
+          </div>
         </div>
 
         <div className="border-t border-white/10 bg-black/30">
@@ -305,9 +316,9 @@ function App() {
                 <div className="p-5 rounded-2xl bg-gradient-to-l from-amber-950/40 to-slate-900/60 border border-kh-gold/40 flex flex-wrap items-center justify-between gap-4">
                   <div className="text-xs space-y-1 max-w-md">
                     <div className="font-black text-sm text-kh-goldSoft">📘 دليل «خارج النص»: 15 قاعدة في الإقناع الصامت (PDF)</div>
-                    <div className="text-stone-300">احصل على الدليل الكامل لتطبيق الحيل النفسية في العمل والعلاقات — 99 ج.م فقط (فودافون كاش / InstaPay: 01021273212).</div>
+                    <div className="text-stone-300">احصل على الدليل الكامل لتطبيق الحيل النفسية في العمل والعلاقات — 99 ج.م فقط (عبر محفظة WE Pay: <span dir="ltr" className="text-kh-goldSoft font-bold">01558802777</span>).</div>
                   </div>
-                  <a href="https://wa.me/201021273212?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AE%D8%A7%D8%B1%D8%AC%20%D8%A7%D9%84%D9%86%D8%B5%20(PDF)" target="_blank" rel="noreferrer" className="px-5 py-2.5 rounded-xl gold-grad text-black font-black text-xs">
+                  <a href="https://wa.me/201558802777?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AE%D8%A7%D8%B1%D8%AC%20%D8%A7%D9%84%D9%86%D8%B5%20(PDF)" target="_blank" rel="noreferrer" className="px-5 py-2.5 rounded-xl gold-grad text-black font-black text-xs">
                     اطلب الدليل الآن
                   </a>
                 </div>
@@ -404,6 +415,38 @@ function App() {
           </div>
         )}
       </main>
+
+      {/* Light Optional Channel Support Modal */}
+      {showSupport && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setShowSupport(false)}>
+          <div className="mind-card rounded-3xl p-6 max-w-md w-full space-y-4 text-center" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center">
+              <span className="text-xs font-extrabold text-kh-goldSoft">☕ دعم استمرار قناة «خارج النص»</span>
+              <button onClick={() => setShowSupport(false)} className="text-stone-400 hover:text-white text-sm font-bold">✕</button>
+            </div>
+            <p className="text-xs text-stone-300 leading-relaxed">
+              محتوى وأدوات <strong>خارج النص</strong> مجانية للجميع وستبقى مجانية. إذا أفادك هذا المختبر وتحب المساهمة في استمرار وتطوير الحلقات (اختياري تماماً):
+            </p>
+            <div className="p-4 rounded-2xl bg-white/5 border border-kh-gold/30 space-y-2">
+              <div className="text-[11px] text-stone-400 font-bold">محفظة WE Pay (وي باي)</div>
+              <div dir="ltr" className="text-lg font-black text-kh-goldSoft tracking-wider">01558802777</div>
+              <button
+                onClick={() => {
+                  if (navigator.clipboard) navigator.clipboard.writeText('01558802777').catch(() => {});
+                  setCopiedWallet(true);
+                  setTimeout(() => setCopiedWallet(false), 2500);
+                }}
+                className="px-4 py-1.5 rounded-xl gold-grad text-black font-black text-xs"
+              >
+                {copiedWallet ? '✓ تم نسخ الرقم' : 'نسخ رقم المحفظة'}
+              </button>
+            </div>
+            <div className="text-[11px] text-stone-400 pt-1">
+              أو ادعمنا مجاناً بالاشتراك في القناة ومشاركة الحلقة مع أصدقائك ❤️
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
